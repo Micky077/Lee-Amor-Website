@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - L.A Landscapes and Designs</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #4CAF50;
+            --secondary-color: #2E7D32;
+            --accent-color: #FFC107;
+            --text-color: #333;
+            --light-color: #f8f9fa;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+        
+        body {
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+        
+        /* Header Styles */
+        header {
+            background-color: var(--light-color);
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 15px;
+        }
+        
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo img {
+            height: 50px;
+            margin-right: 10px;
+        }
+        
+        .logo h1 {
+            color: var(--primary-color);
+            font-size: 1.8rem;
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-links li {
+            margin-left: 20px;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-color);
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+        
+        .nav-links a:hover, .nav-links a.active {
+            color: var(--primary-color);
+        }
+        
+        .hamburger {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        
+        /* Social Media Links */
+        .social-links {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-left: 20px;
+        }
+        
+        .social-links a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: var(--primary-color);
+            color: white;
+            border-radius: 50%;
+            text-decoration: none;
+            transition: background-color 0.3s;
+        }
+        
+        .social-links a:hover {
+            background-color: var(--secondary-color);
+        }
+        
+        .nav-right {
+            display: flex;
+            align-items: center;
+        }
+
+        /* Mobile social links inside navigation menu */
+        .mobile-social-links {
+            display: none;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid #eee;
+        }
+        
+        .mobile-social-links a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: var(--primary-color);
+            color: white;
+            border-radius: 50%;
+            text-decoration: none;
+            transition: background-color 0.3s;
+        }
+        
+        .mobile-social-links a:hover {
+            background-color: var(--secondary-color);
+        }
+        
+        /* Dropdown styling */
+        .dropdown {
+            position: relative;
+        }
+
+        .dropdown-toggle {
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            background-color: white;
+            min-width: 200px;
+            box-shadow: 0px 8px 16px rgba(0,0,0,0.2);
+            border-radius: 6px;
+            z-index: 1000;
+            top: 100%;
+            left: 0;
+        }
+
+        .dropdown-content a {
+            color: var(--text-color);
+            padding: 12px 16px;
+            text-decoration: none;
+            display: block;
+            border-bottom: 1px solid #eee;
+            transition: background-color 0.3s;
+        }
+
+        .dropdown-content a:hover {
+            background-color: var(--light-color);
+            color: var(--primary-color);
+        }
+
+        .dropdown-content a:last-child {
+            border-bottom: none;
+        }
+
+        /* Desktop hover */
+        @media (hover: hover) and (pointer: fine) {
+            .dropdown:hover .dropdown-content {
+                display: block;
+            }
+        }
+
+        /* Mobile toggle */
+        .dropdown-content.show {
+            display: block;
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('Cover photo.jpg') center/cover no-repeat;
+            color: white;
+            text-align: center;
+            padding: 100px 20px;
+        }
+        
+        .hero h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: var(--primary-color);
+            color: white;
+            padding: 12px 25px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+        
+        .btn:hover {
+            background-color: var(--secondary-color);
+        }
+
+        /* Section Styles */
+        .section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        
+        .section-title h2 {
+            font-size: 2rem;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+        
+        .section-title p {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* About Section */
+        .about-container {
+            display: flex;
+            gap: 50px;
+            align-items: center;
+        }
+        
+        .about-image {
+            flex: 1;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        
+        .about-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+        
+        .about-text {
+            flex: 1;
+        }
+        
+        .about-text h3 {
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            font-size: 1.8rem;
+        }
+        
+        .about-text p {
+            margin-bottom: 20px;
+            color: #666;
+        }
+
+        /* Values Section */
+        .values {
+            background-color: var(--light-color);
+        }
+
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .value-card {
+            text-align: center;
+            padding: 40px 30px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .value-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+
+        .value-icon {
+            font-size: 3rem;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+        }
+
+        .value-card h4 {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            color: var(--text-color);
+        }
+
+        .value-card p {
+            color: #666;
+        }
+
+        /* Story Section */
+        .story-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .story-content p {
+            font-size: 1.1rem;
+            margin-bottom: 25px;
+            color: #666;
+        }
+
+        /* Why Choose Section */
+        .why-choose {
+            background-color: var(--light-color);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 20px;
+            padding: 30px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.08);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .feature-item:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.12);
+        }
+
+        .feature-icon {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-top: 5px;
+        }
+
+        .feature-content h4 {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            color: var(--text-color);
+        }
+
+        .feature-content p {
+            color: #666;
+        }
+
+        /* Contact CTA */
+        .contact-cta {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            text-align: center;
+        }
+
+        .contact-cta h2 {
+            font-size: 2.2rem;
+            margin-bottom: 20px;
+        }
+
+        .contact-cta p {
+            font-size: 1.1rem;
+            margin-bottom: 30px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .contact-cta .btn {
+            background-color: white;
+            color: var(--primary-color);
+        }
+
+        .contact-cta .btn:hover {
+            background-color: var(--light-color);
+        }
+        
+        /* Footer */
+        footer {
+            background-color: #333;
+            color: white;
+            padding: 40px 0 20px;
+        }
+        
+        .footer-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+        
+        .footer-item h3 {
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+            color: var(--accent-color);
+        }
+        
+        .footer-item p {
+            margin-bottom: 10px;
+        }
+        
+        .footer-item a {
+            color: white;
+            text-decoration: none;
+        }
+        
+        .copyright {
+            text-align: center;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+        
+        /* Responsive */
+        @media (max-width: 991px) {
+            .about-container {
+                flex-direction: column;
+            }
+            
+            .values-grid {
+                grid-template-columns: 1fr;
+                gap: 25px;
+            }
+            
+            .features-grid {
+                grid-template-columns: 1fr;
+                gap: 25px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                width: 95%;
+                padding: 10px;
+            }
+            
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 80px;
+                left: 0;
+                right: 0;
+                background-color: white;
+                box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+                padding: 20px;
+            }
+            
+            .nav-links.active {
+                display: flex;
+            }
+            
+            .nav-links li {
+                margin: 15px 0;
+            }
+            
+            .hamburger {
+                display: block;
+            }
+
+            /* Hide desktop social links on mobile */
+            .nav-right .social-links {
+                display: none;
+            }
+            
+            .mobile-social-links {
+                display: flex;
+            }
+
+            .hero h2 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .section {
+                padding: 50px 0;
+            }
+
+            .section-title h2 {
+                font-size: 1.6rem;
+            }
+
+            .value-card {
+                padding: 30px 20px;
+            }
+
+            .feature-item {
+                padding: 20px;
+            }
+
+            .contact-cta h2 {
+                font-size: 1.8rem;
+            }
+
+            /* Dropdown mobile adjustments */
+            .dropdown-content {
+                position: static;
+                box-shadow: none;
+                background-color: var(--light-color);
+                margin-top: 10px;
+                border-radius: 4px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <div class="logo">
+                    <img src="" alt="L.A Landscapes and Designs Logo">
+                    <h1>L.A Landscapes and Designs</h1>
+                </div>
+                <div class="nav-right">
+                    <ul class="nav-links">
+                        <li><a href="L.A Landscapes and Design.html">Home</a></li>
+                        <li class="dropdown">
+                            <a class="dropdown-toggle">Services<i class="fas fa-caret-down"></i></a>
+                            <div class="dropdown-content">
+                                <a href="Services.html#landscaping">Garden & Landscape Design</a>
+                                <a href="Services.html#driveways-paving">Driveways & Paving</a>
+                                <a href="Services.html#groundworks">Groundworks & Drainage</a>
+                                <a href="Services.html#fencing-gates">Fencing & Gates</a>
+                                <a href="Services.html#lawn-artificial">Lawn & Artificial Grass</a>
+                                <a href="Services.html#maintenance">Maintenance Services</a>
+                            </div>
+                        </li>
+                        <li><a href="Gallery.html">Gallery</a></li>
+                        <li><a href="About.html" class="active">About</a></li>
+                        <li><a href="Contact.html">Contact</a></li>
+                        <!-- Mobile social links -->
+                        <div class="mobile-social-links">
+                            <a href="https://www.facebook.com/L.ALandscapesanddesign" target="_blank" aria-label="Facebook">
+                                <i class="fab fa-facebook-f"></i>
+                            </a>
+                            <a href="https://www.instagram.com/amor8233/" target="_blank" aria-label="Instagram">
+                                <i class="fab fa-instagram"></i>
+                            </a>
+                        </div>
+                    </ul>
+                    <div class="social-links">
+                        <a href="https://www.facebook.com/L.ALandscapesanddesign" target="_blank" aria-label="Facebook">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="https://www.instagram.com/amor8233/" target="_blank" aria-label="Instagram">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                    </div>
+                    <div class="hamburger">
+                        <i class="fas fa-bars"></i>
+                    </div>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <h2>About L.A Landscapes and Designs</h2>
+            <p>Discover our passion for creating beautiful outdoor spaces and learn about the expertise behind our landscaping services</p>
+            <a href="#about" class="btn">Learn More About Us</a>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="section" id="about">
+        <div class="container">
+            <div class="section-title">
+                <h2>Meet Lee Amor</h2>
+                <p>The passion and expertise behind L.A Landscapes and Designs</p>
+            </div>
+            <div class="about-container">
+                <div class="about-image">
+                    <img src="Front Garden.jpg" alt="Lee Amor - Owner of L.A Landscapes and Designs" onerror="this.style.display='none'; this.parentElement.innerHTML='<div style=\'background: linear-gradient(135deg, var(--primary-color), var(--secondary-color)); height: 400px; display: flex; align-items: center; justify-content: center; color: white; font-size: 4rem; border-radius: 10px;\'><i class=\'fas fa-user\'></i></div>';">
+                </div>
+                <div class="about-text">
+                    <h3>Founder & Lead Designer</h3>
+                    <p>L.A Landscapes and Designs was founded by Lee Amor with a passion for creating beautiful, functional outdoor spaces that exceed our clients' expectations. With over 15 years of experience in the landscaping industry, Lee brings expertise, creativity, and attention to detail to every project.</p>
+                    <p>What started as a love for gardening has grown into a full-service landscaping business serving Downham Market and the surrounding areas. Lee's commitment to quality workmanship and customer satisfaction has built a reputation as one of the most trusted landscaping professionals in the region.</p>
+                    <p>Every project is approached with the same level of care and attention, whether it's a small garden makeover or a complete outdoor transformation. Lee believes that your outdoor space should be a reflection of your personality and a place where you can truly relax and enjoy nature.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Our Story Section -->
+    <section class="section story" id="story">
+        <div class="container">
+            <div class="section-title">
+                <h2>Our Story</h2>
+                <p>From humble beginnings to becoming one of the area's most trusted landscaping services</p>
+            </div>
+            <div class="story-content">
+                <p>L.A Landscapes and Designs began as a dream to transform ordinary outdoor spaces into extraordinary landscapes. What started in 2008 as a one-man operation with a passion for gardening has evolved into a comprehensive landscaping service that has beautified hundreds of properties across Norfolk.</p>
+                
+                <p>Lee's journey began with a simple belief: that everyone deserves a beautiful outdoor space to call their own. Armed with knowledge gained from years of hands-on experience and a genuine love for the craft, Lee started taking on small projects for friends and neighbors in Downham Market.</p>
+                
+                <p>Word of mouth quickly spread about the quality of work and attention to detail that L.A Landscapes and Designs provided. As the business grew, so did the scope of services offered. From basic garden maintenance to complete landscape design and installation, the company expanded to meet the diverse needs of its growing client base.</p>
+                
+                <p>Today, L.A Landscapes and Designs is proud to serve communities throughout Norfolk, including King's Lynn, Swaffham, Bury, and Thetford. Despite the growth, the company has never lost sight of its core values: quality craftsmanship, personalized service, and a commitment to bringing each client's vision to life.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Values Section -->
+    <section class="section values" id="values">
+        <div class="container">
+            <div class="section-title">
+                <h2>Our Core Values</h2>
+                <p>The principles that guide everything we do</p>
+            </div>
+            <div class="values-grid">
+                <div class="value-card">
+                    <div class="value-icon">
+                        <i class="fas fa-award"></i>
+                    </div>
+                    <h4>Quality Excellence</h4>
+                    <p>We never compromise on quality. Every project is completed to the highest standards using premium materials and proven techniques that ensure lasting results.</p>
+                </div>
+                
+                <div class="value-card">
+                    <div class="value-icon">
+                        <i class="fas fa-handshake"></i>
+                    </div>
+                    <h4>Trust & Reliability</h4>
+                    <p>Our clients trust us with their most valuable investment - their home. We honor that trust through transparent communication, reliable service, and honest pricing.</p>
+                </div>
+                
+                <div class="value-card">
+                    <div class="value-icon">
+                        <i class="fas fa-leaf"></i>
+                    </div>
+                    <h4>Sustainability</h4>
+                    <p>We're committed to environmentally responsible practices, using sustainable materials and methods that benefit both your property and the environment.</p>
+                </div>
+                
+                <div class="value-card">
+                    <div class="value-icon">
+                        <i class="fas fa-lightbulb"></i>
+                    </div>
+                    <h4>Innovation</h4>
+                    <p>We stay current with the latest landscaping trends and techniques, bringing fresh ideas and innovative solutions to every project we undertake.</p>
+                </div>
+                
+                <div class="value-card">
+                    <div class="value-icon">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                    <h4>Passion</h4>
+                    <p>Landscaping isn't just our business - it's our passion. We genuinely love what we do, and that enthusiasm shows in every project we complete.</p>
+                </div>
+                
+                <div class="value-card">
+                    <div class="value-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h4>Customer Focus</h4>
+                    <p>Your satisfaction is our priority. We listen to your needs, respect your budget, and work tirelessly to exceed your expectations.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us Section -->
+    <section class="section why-choose" id="why-choose">
+        <div class="container">
+            <div class="section-title">
+                <h2>Why Choose L.A Landscapes and Designs?</h2>
+                <p>What sets us apart from other landscaping companies</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-item">
+                    <div class="feature-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <div class="feature-content">
+                        <h4>15+ Years Experience</h4>
+                        <p>Extensive experience in all aspects of landscaping and garden design across Norfolk.</p>
+                    </div>
+                </div>
+                
+                <div class="feature-item">
+                    <div class="feature-icon">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                    <div class="feature-content">
+                        <h4>Local Knowledge</h4>
+                        <p>Deep understanding of Norfolk's climate, soil conditions, and plant varieties that thrive in our region.</p>
+                    </div>
+                </div>
+                
+                <div class="feature-item">
+                    <div class="feature-icon">
+                        <i class="fas fa-tools"></i>
+                    </div>
+                    <div class="feature-content">
+                        <h4>Full Service</h4>
+                        <p>Complete landscaping services from design to installation to ongoing maintenance.</p>
+                    </div>
+                </div>
+                
+                <div class="feature-item">
+                    <div class="feature-icon">
+                        <i class="fas fa-pound-sign"></i>
+                    </div>
+                    <div class="feature-content">
+                        <h4>Competitive Pricing</h4>
+                        <p>Fair, transparent pricing with no hidden costs or surprises. Quality work at honest prices.</p>
+                    </div>
+                </div>
+                
+                <div class="feature-item">
+                    <div class="feature-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <div class="feature-content">
+                        <h4>Fully Insured</h4>
+                        <p>Complete peace of mind with full public liability insurance coverage on every project.</p>
+                    </div>
+                </div>
+                
+                <div class="feature-item">
+                    <div class="feature-icon">
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <div class="feature-content">
+                        <h4>5-Star Reviews</h4>
+                        <p>Consistently excellent customer reviews and testimonials from satisfied clients across Norfolk.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact CTA Section -->
+    <section class="section contact-cta" id="contact-cta">
+        <div class="container">
+            <h2>Ready to Transform Your Outdoor Space?</h2>
+            <p>Let's work together to create the landscape of your dreams. Contact us today for a free consultation and quote.</p>
+            <a href="Contact.html" class="btn">Get Your Free Quote</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-container">
+                <div class="footer-item">
+                    <h3>L.A Landscapes and Designs</h3>
+                    <p>Professional landscaping services including driveways, paving, groundworks, fencing, and garden design.</p>
+                </div>
+                <div class="footer-item">
+                    <h3>Our Services</h3>
+                    <p>Garden Design & Landscaping</p>
+                    <p>Driveways & Paving</p>
+                    <p>Groundworks & Drainage</p>
+                    <p>Fencing & Gates</p>
+                    <p>Artificial Grass & Turfing</p>
+                </div>
+                <div class="footer-item">
+                    <h3>Service Areas</h3>
+                    <p>Downham Market</p>
+                    <p>Kings Lynn</p>
+                    <p>Swaffham</p>
+                    <p>Thetford</p>
+                    <p>Bury St Edmunds</p>
+                    <p>& Surrounding Areas</p>
+                </div>
+                <div class="footer-item">
+                    <h3>Contact Info</h3>
+                    <p><i class="fas fa-phone"></i> 07720 744817</p>
+                    <p><i class="fas fa-envelope"></i> info@lalandscapes.co.uk</p>
+                    <p><i class="fas fa-map-marker-alt"></i> Covering Norfolk & Suffolk</p>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2025 L.A Landscapes and Designs. All rights reserved. | Professional Landscaping, Driveways, Paving & Groundworks</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile Navigation
+        const hamburger = document.querySelector('.hamburger');
+        const navLinks = document.querySelector('.nav-links');
+        
+        hamburger.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+        
+        // Smooth Scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                navLinks.classList.remove('active');
+                const targetElement = document.querySelector(this.getAttribute('href'));
+                if (targetElement) {
+                    targetElement.scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Dropdown functionality
+        document.addEventListener("DOMContentLoaded", function() {
+            const dropdownToggle = document.querySelector(".dropdown-toggle");
+            const dropdownContent = document.querySelector(".dropdown-content");
+
+            // Mobile dropdown toggle
+            if (window.matchMedia("(hover: none) and (pointer: coarse)").matches) {
+                dropdownToggle.addEventListener("click", function(e) {
+                    e.preventDefault();
+                    dropdownContent.classList.toggle("show");
+                });
+
+                // Close dropdown when clicking outside
+                window.addEventListener("click", function(e) {
+                    if (!dropdownToggle.parentElement.contains(e.target)) {
+                        dropdownContent.classList.remove("show");
+                    }
+                });
+            }
+
+            // Close mobile menu when dropdown item is clicked
+            const dropdownLinks = document.querySelectorAll('.dropdown-content a');
+            dropdownLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    navLinks.classList.remove('active');
+                    dropdownContent.classList.remove('show');
+                });
+            });
+        });
+    </script>
+</body>
+</html>

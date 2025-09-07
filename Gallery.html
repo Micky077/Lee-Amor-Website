@@ -1,0 +1,1427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gallery - L.A Landscapes and Designs</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #4CAF50;
+            --secondary-color: #2E7D32;
+            --accent-color: #FFC107;
+            --text-color: #333;
+            --light-color: #f8f9fa;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+        
+        body {
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+        
+        /* Header Styles */
+        header {
+            background-color: var(--light-color);
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 15px;
+        }
+        
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo img {
+            height: 50px;
+            margin-right: 10px;
+        }
+        
+        .logo h1 {
+            color: var(--primary-color);
+            font-size: 1.8rem;
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-links li {
+            margin-left: 20px;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-color);
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+        
+        .nav-links a:hover, .nav-links a.active {
+            color: var(--primary-color);
+        }
+        
+        .hamburger {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        
+        /* Social Media Links */
+        .social-links {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-left: 20px;
+        }
+        
+        .social-links a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: var(--primary-color);
+            color: white;
+            border-radius: 50%;
+            text-decoration: none;
+            transition: background-color 0.3s;
+        }
+        
+        .social-links a:hover {
+            background-color: var(--secondary-color);
+        }
+        
+        .nav-right {
+            display: flex;
+            align-items: center;
+        }
+
+        /* Mobile social links inside navigation menu */
+        .mobile-social-links {
+            display: none;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid #eee;
+        }
+        
+        .mobile-social-links a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: var(--primary-color);
+            color: white;
+            border-radius: 50%;
+            text-decoration: none;
+            transition: background-color 0.3s;
+        }
+        
+        .mobile-social-links a:hover {
+            background-color: var(--secondary-color);
+        }
+        
+        /* Dropdown styling */
+        .dropdown {
+            position: relative;
+        }
+
+        .dropdown-toggle {
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            background-color: white;
+            min-width: 200px;
+            box-shadow: 0px 8px 16px rgba(0,0,0,0.2);
+            border-radius: 6px;
+            z-index: 1000;
+            top: 100%;
+            left: 0;
+        }
+
+        .dropdown-content a {
+            color: var(--text-color);
+            padding: 12px 16px;
+            text-decoration: none;
+            display: block;
+            border-bottom: 1px solid #eee;
+            transition: background-color 0.3s;
+        }
+
+        .dropdown-content a:hover {
+            background-color: var(--light-color);
+            color: var(--primary-color);
+        }
+
+        .dropdown-content a:last-child {
+            border-bottom: none;
+        }
+
+        /* Desktop hover */
+        @media (hover: hover) and (pointer: fine) {
+            .dropdown:hover .dropdown-content {
+                display: block;
+            }
+        }
+
+        /* Mobile toggle */
+        .dropdown-content.show {
+            display: block;
+        }
+
+        /* Hero Section - Matching Homepage Style */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('Cover photo.jpg') center/cover no-repeat;
+            color: white;
+            text-align: center;
+            padding: 100px 20px;
+        }
+        
+        .hero h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: var(--primary-color);
+            color: white;
+            padding: 12px 25px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: background-color 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .btn:hover {
+            background-color: var(--secondary-color);
+        }
+        
+        /* Gallery Categories */
+        .gallery-nav {
+            background-color: var(--light-color);
+            padding: 30px 0;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        
+        .category-buttons {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        
+        .category-btn {
+            background-color: white;
+            color: var(--text-color);
+            border: 2px solid var(--primary-color);
+            padding: 12px 24px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            cursor: pointer;
+            font-size: 1rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .category-btn:hover, .category-btn.active {
+            background-color: var(--primary-color);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(76, 175, 80, 0.3);
+        }
+        
+        /* Gallery Section */
+        .gallery-section {
+            padding: 80px 0;
+        }
+        
+        .gallery-stats {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 20px;
+            background-color: var(--light-color);
+            border-radius: 10px;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 20px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .stat-item {
+            text-align: center;
+        }
+        
+        .stat-number {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            display: block;
+        }
+        
+        .stat-label {
+            font-size: 0.9rem;
+            color: #666;
+            margin-top: 5px;
+        }
+        
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+        
+        .gallery-item {
+            position: relative;
+            height: 300px;
+            overflow: hidden;
+            border-radius: 10px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s, opacity 0.5s;
+        }
+        
+        .gallery-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+        }
+        
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+        
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+        
+        .overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.8) 100%);
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 20px;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        
+        .gallery-item:hover .overlay {
+            opacity: 1;
+        }
+        
+        .overlay h3 {
+            margin-bottom: 5px;
+            font-size: 1.1rem;
+        }
+        
+        .overlay p {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+        
+        .service-badge {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background-color: var(--primary-color);
+            color: white;
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.95);
+            animation: fadeIn 0.3s;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .modal-content {
+            margin: 2% auto;
+            display: block;
+            max-width: 90%;
+            max-height: 90%;
+            border-radius: 10px;
+        }
+        
+        .modal-caption {
+            text-align: center;
+            color: white;
+            padding: 20px;
+            font-size: 1.1rem;
+        }
+        
+        .close {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            color: white;
+            font-size: 40px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+        
+        .close:hover {
+            color: var(--accent-color);
+        }
+        
+        .modal-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background-color: rgba(255,255,255,0.2);
+            color: white;
+            border: none;
+            font-size: 30px;
+            padding: 15px 20px;
+            cursor: pointer;
+            border-radius: 5px;
+            transition: background-color 0.3s;
+        }
+        
+        .modal-nav:hover {
+            background-color: rgba(255,255,255,0.3);
+        }
+        
+        .prev {
+            left: 20px;
+        }
+        
+        .next {
+            right: 20px;
+        }
+        
+        /* Load More Button */
+        .load-more {
+            text-align: center;
+            margin: 40px 0;
+        }
+        
+        /* Hidden class for filtering */
+        .hidden {
+            display: none !important;
+        }
+        
+        /* Fade animation for filtering */
+        .gallery-item.fade-out {
+            opacity: 0;
+            transform: scale(0.8);
+        }
+        
+        .gallery-item.fade-in {
+            opacity: 1;
+            transform: scale(1);
+        }
+        
+        /* Testimonials Section */
+        .testimonials {
+            background-color: var(--light-color);
+            padding: 80px 0;
+        }
+        
+        .testimonials-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        
+        .testimonials-title h2 {
+            font-size: 2rem;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+        
+        .testimonials-title p {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+        }
+        
+        .testimonial-card {
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            padding: 30px;
+            text-align: center;
+            position: relative;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .testimonial-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+        
+        .testimonial-quote {
+            font-size: 3rem;
+            color: var(--primary-color);
+            opacity: 0.3;
+            margin-bottom: 20px;
+            font-family: serif;
+        }
+        
+        .testimonial-text {
+            font-style: italic;
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin-bottom: 25px;
+            color: var(--text-color);
+        }
+        
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+        }
+        
+        .author-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background-color: var(--primary-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+        
+        .author-info h4 {
+            margin-bottom: 5px;
+            color: var(--text-color);
+            font-size: 1.1rem;
+        }
+        
+        .author-info p {
+            font-size: 0.9rem;
+            color: #666;
+        }
+        
+        .testimonial-rating {
+            display: flex;
+            justify-content: center;
+            gap: 5px;
+            margin-bottom: 15px;
+        }
+        
+        .star {
+            color: var(--accent-color);
+            font-size: 1.2rem;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: #333;
+            color: white;
+            padding: 40px 0 20px;
+        }
+        
+        .footer-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+        
+        .footer-item h3 {
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+            color: var(--accent-color);
+        }
+        
+        .footer-item p {
+            margin-bottom: 10px;
+        }
+        
+        .footer-item a {
+            color: white;
+            text-decoration: none;
+        }
+        
+        .copyright {
+            text-align: center;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+        
+        /* Responsive */
+        @media (max-width: 991px) {
+            .testimonials-grid {
+                grid-template-columns: 1fr;
+                gap: 25px;
+            }
+            
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                width: 95%;
+                padding: 10px;
+            }
+            
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 80px;
+                left: 0;
+                right: 0;
+                background-color: white;
+                box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+                padding: 20px;
+            }
+            
+            .nav-links.active {
+                display: flex;
+            }
+            
+            .nav-links li {
+                margin: 15px 0;
+            }
+            
+            .hamburger {
+                display: block;
+            }
+
+            /* Hide desktop social links on mobile */
+            .nav-right .social-links {
+                display: none;
+            }
+            
+            .mobile-social-links {
+                display: flex;
+            }
+            
+            .hero h2 {
+                font-size: 2rem;
+            }
+            
+            .hero p {
+                font-size: 1.1rem;
+            }
+            
+            .category-buttons {
+                justify-content: center;
+                gap: 10px;
+            }
+            
+            .category-btn {
+                padding: 8px 16px;
+                font-size: 0.9rem;
+            }
+            
+            .gallery-grid {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+                gap: 20px;
+            }
+            
+            .testimonial-card {
+                padding: 25px;
+            }
+            
+            .modal-nav {
+                font-size: 20px;
+                padding: 10px 15px;
+            }
+            
+            .prev {
+                left: 10px;
+            }
+            
+            .next {
+                right: 10px;
+            }
+
+            /* Dropdown mobile adjustments */
+            .dropdown-content {
+                position: static;
+                box-shadow: none;
+                background-color: var(--light-color);
+                margin-top: 10px;
+                border-radius: 4px;
+            }
+            
+            .stats-grid {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+            
+            .stat-number {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <div class="logo">
+                    <img src="" alt="L.A Landscapes and Designs Logo">
+                    <h1>L.A Landscapes and Designs</h1>
+                </div>
+                <div class="nav-right">
+                    <ul class="nav-links">
+                        <li><a href="L.A Landscapes and Design.html">Home</a></li>
+                        <li class="dropdown">
+                            <a class="dropdown-toggle">Services<i class="fas fa-caret-down"></i></a>
+                            <div class="dropdown-content">
+                                <a href="Services.html#landscaping">Garden & Landscape Design</a>
+                                <a href="Services.html#driveways-paving">Driveways & Paving</a>
+                                <a href="Services.html#groundworks">Groundworks & Drainage</a>
+                                <a href="Services.html#fencing-gates">Fencing & Gates</a>
+                                <a href="Services.html#lawn-artificial">Lawn & Artificial Grass</a>
+                                <a href="Services.html#maintenance">Maintenance Services</a>
+                            </div>
+                        </li>
+                        <li><a href="Gallery.html" class="active">Gallery</a></li>
+                        <li><a href="About.html">About</a></li>
+                        <li><a href="Contact.html">Contact</a></li>
+                        <!-- Mobile social links -->
+                        <div class="mobile-social-links">
+                            <a href="https://www.facebook.com/L.ALandscapesanddesign" target="_blank" aria-label="Facebook">
+                                <i class="fab fa-facebook-f"></i>
+                            </a>
+                            <a href="https://www.instagram.com/amor8233/" target="_blank" aria-label="Instagram">
+                                <i class="fab fa-instagram"></i>
+                            </a>
+                        </div>
+                    </ul>
+                    <div class="social-links">
+                        <a href="https://www.facebook.com/L.ALandscapesanddesign" target="_blank" aria-label="Facebook">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="https://www.instagram.com/amor8233/" target="_blank" aria-label="Instagram">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                    </div>
+                    <div class="hamburger">
+                        <i class="fas fa-bars"></i>
+                    </div>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h2>Our Portfolio</h2>
+            <p>Explore our gallery of professional landscaping projects showcasing garden design, driveways, paving, groundworks, fencing, and maintenance work</p>
+            <a href="#galleryGrid" class="btn">Browse Our Work</a>
+        </div>
+    </section>
+
+    <!-- Gallery Navigation -->
+    <section class="gallery-nav">
+        <div class="container">
+            <div class="category-buttons">
+                <button class="category-btn active" data-category="all">All Projects</button>
+                <button class="category-btn" data-category="landscaping">Garden Design</button>
+                <button class="category-btn" data-category="driveways-paving">Driveways & Paving</button>
+                <button class="category-btn" data-category="groundworks">Groundworks</button>
+                <button class="category-btn" data-category="fencing">Fencing & Gates</button>
+                <button class="category-btn" data-category="artificial-grass">Lawn & Artificial Grass</button>
+                <button class="category-btn" data-category="maintenance">Maintenance</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section class="gallery-section">
+        <div class="container">
+
+            <div class="gallery-grid" id="galleryGrid">
+                <!-- Garden & Landscape Design Projects -->
+                <div class="gallery-item" data-category="landscaping">
+                    <img src="Gallery 8.jpg" alt="Modern Garden Design">
+                    <div class="overlay">
+                        <h3>Modern Garden Transformation</h3>
+                        <p>Contemporary residential garden with native plants, raised planters, and steel edging</p>
+                    </div>
+                </div>
+                
+                <div class="gallery-item" data-category="landscaping">
+                    <img src="Gallery 7.jpg" alt="Garden Landscaping">
+                    <div class="overlay">
+                        <h3>Complete Garden Redesign</h3>
+                        <p>Full garden transformation with new plant selection and landscape planning</p>
+                    </div>
+                </div>
+                
+                <div class="gallery-item" data-category="landscaping">
+                    <img src="Front Garden.jpg" alt="Front Garden Transformation">
+                    <div class="overlay">
+                        <h3>Front Garden Makeover</h3>
+                        <p>Stunning front yard transformation with colorful plantings and structural design</p>
+                    </div>
+                </div>
+                
+                <div class="gallery-item" data-category="landscaping">
+                    <img src="Garden design 3.jpg" alt="Garden Design Project">
+                    <div class="overlay">
+                        <h3>Garden Design & Planting</h3>
+                        <p>Beautiful garden design with carefully selected plants and border features</p>
+                    </div>
+                </div>
+
+                <!-- Driveways & Paving Projects -->
+                <div class="gallery-item" data-category="driveways-paving">
+                    <img src="Patios image.jpg" alt="Patio Installation">
+                    <div class="overlay">
+                        <h3>Custom Stone Patio</h3>
+                        <p>Elegant outdoor entertainment area with natural stone paving</p>
+                    </div>
+                </div>
+                
+                <div class="gallery-item" data-category="driveways-paving">
+                    <img src="Slabs around hot tub.jpg" alt="Hot Tub Paving">
+                    <div class="overlay">
+                        <h3>Hot Tub Surround</h3>
+                        <p>Professional paving installation around hot tub area</p>
+                    </div>
+                </div>
+                
+                <div class="gallery-item" data-category="driveways-paving">
+                    <img src="Slabs garden .jpg" alt="Garden Paving">
+                    <div class="overlay">
+                        <h3>Garden Paving Project</h3>
+                        <p>Quality paving with integrated garden design elements</p>
+                    </div>
+                </div>
+
+                <div class="gallery-item" data-category="driveways-paving">
+                    <img src="IMG-20250818-WA0011.jpg" alt="Block Paving Driveway">
+                    <div class="overlay">
+                        <h3>Block Paving Driveway</h3>
+                        <p>Professional driveway installation with quality block paving</p>
+                    </div>
+                </div>
+
+                <div class="gallery-item" data-category="driveways-paving">
+                    <img src="IMG-20250818-WA0013.jpg" alt="Patio Design">
+                    <div class="overlay">
+                        <h3>Custom Patio Design</h3>
+                        <p>Beautifully designed patio area with quality materials</p>
+                    </div>
+                </div>
+
+                <div class="gallery-item" data-category="driveways-paving">
+                    <img src="IMG-20250818-WA0014.jpg" alt="Stone Paving">
+                    <div class="overlay">
+                        <h3>Natural Stone Paving</h3>
+                        <p>Premium natural stone paving installation</p>
+                    </div>
+                </div>
+
+                
+
+                <!-- Groundworks & Drainage Projects -->
+                <div class="gallery-item" data-category="groundworks">
+                    <img src="groundworks.jpg" alt="Groundworks Project">
+                    <div class="overlay">
+                        <h3>Foundation & Groundwork</h3>
+                        <p>Professional excavation and groundwork preparation</p>
+                    </div>
+                </div>
+
+                <div class="gallery-item" data-category="groundworks">
+                    <img src="Construction drainage.jpg" alt="Drainage Installation">
+                    <div class="overlay">
+                        <h3>Drainage System Installation</h3>
+                        <p>Professional drainage solutions for garden and property water management</p>
+                    </div>
+                </div>
+
+                <!-- Fencing & Gates Projects -->
+                <div class="gallery-item" data-category="fencing">
+                    <img src="fencing.jpg" alt="Garden Fencing">
+                    <div class="overlay">
+                        <h3>Panel Fencing Installation</h3>
+                        <p>Quality wooden panel fencing for privacy and security</p>
+                    </div>
+                </div>
+
+                <div class="gallery-item" data-category="fencing">
+                    <img src="IMG-20250818-WA0065.jpg" alt="Garden Gates">
+                    <div class="overlay">
+                        <h3>Custom Garden Gates</h3>
+                        <p>Bespoke gate installation to complement your fencing and landscape</p>
+                    </div>
+                </div>
+
+                <div class="gallery-item" data-category="fencing">
+                    <img src="Fence repair.jpg" alt="Fence Repair">
+                    <div class="overlay">
+                        <h3>Fence Repair & Replacement</h3>
+                        <p>Professional repair and replacement of damaged fencing sections</p>
+                    </div>
+                </div>
+
+                <!-- Artificial Grass & Lawn Projects -->
+                <div class="gallery-item" data-category="artificial-grass">
+                    <img src="Artifical grass.jpg" alt="Artificial Grass Installation">
+                    <div class="overlay">
+                        <h3>Premium Artificial Grass</h3>
+                        <p>Low-maintenance artificial grass installation for perfect lawns year-round</p>
+                    </div>
+                </div>
+
+                <div class="gallery-item" data-category="artificial-grass">
+                    <img src="Artificial turf.jpg" alt="Artificial Grass Garden">
+                    <div class="overlay">
+                        <h3>Complete Garden Transformation</h3>
+                        <p>Full garden makeover with artificial grass and landscaping features</p>
+                    </div>
+                </div>
+
+                <div class="gallery-item" data-category="artificial-grass">
+                    <img src="IMG-20250818-WA0062.jpg" alt="Natural Turf Laying">
+                    <div class="overlay">
+                        <h3>Natural Turf Installation</h3>
+                        <p>Professional turf laying for lush, healthy natural lawns</p>
+                    </div>
+                </div>
+
+                <div class="gallery-item" data-category="artificial-grass">
+                    <img src="Garden design residential 1.jpg" alt="Artificial Grass Garden">
+                    <div class="overlay">
+                        <h3>Complete Garden Transformation</h3>
+                        <p>Full garden makeover with artificial grass and landscaping features</p>
+                    </div>
+                </div>
+
+                <!-- Maintenance Projects -->
+                <div class="gallery-item" data-category="maintenance">
+                    <img src="Tree pruning.jpg" alt="Tree Pruning">
+                    <div class="overlay">
+                        <h3>Professional Tree Pruning</h3>
+                        <p>Expert tree pruning and trimming for health and safety</p>
+                    </div>
+                </div>
+
+                <div class="gallery-item" data-category="maintenance">
+                    <img src="Hedge cutting.jpg" alt="Hedge Maintenance">
+                    <div class="overlay">
+                        <h3>Hedge Cutting & Maintenance</h3>
+                        <p>Regular hedge trimming to keep your boundaries neat and tidy</p>
+                    </div>
+                </div>
+
+                <div class="gallery-item" data-category="maintenance">
+                    <img src="Garden maintenance.jpg" alt="Garden Maintenance">
+                    <div class="overlay">
+                        <h3>Seasonal Garden Maintenance</h3>
+                        <p>Comprehensive garden care including planting, weeding, and seasonal cleanup</p>
+                    </div>
+                </div>
+
+                <!-- Additional Landscaping Projects -->
+                <div class="gallery-item" data-category="landscaping">
+                    <img src="Garden borders.jpg" alt="Garden Borders">
+                    <div class="overlay">
+                        <h3>Garden Border Design</h3>
+                        <p>Beautiful planted borders with seasonal interest and year-round structure</p>
+                    </div>
+                </div>
+
+                <div class="gallery-item" data-category="landscaping">
+                    <img src="Raised planters.jpg" alt="Raised Planters">
+                    <div class="overlay">
+                        <h3>Raised Planter Installation</h3>
+                        <p>Custom-built raised planters for vegetables, herbs, and ornamental plants</p>
+                    </div>
+                </div>
+
+                <!-- More Paving Projects -->
+                <div class="gallery-item" data-category="driveways-paving">
+                    <img src="IMG-20250818-WA0037.jpg" alt="Natural Stone Paving">
+                    <div class="overlay">
+                        <h3>Premium Natural Stone</h3>
+                        <p>High-quality natural stone paving for elegant outdoor spaces</p>
+                    </div>
+                </div>
+
+                <div class="gallery-item" data-category="driveways-paving">
+                    <img src="IMG-20250818-WA0043.jpg" alt="Garden Pathways">
+                    <div class="overlay">
+                        <h3>Garden Pathway Design</h3>
+                        <p>Beautiful walkways connecting different areas of your garden</p>
+                    </div>
+                </div>
+                <div class="gallery-item" data-category="driveways-paving">
+                    <img src="IMG-20250818-WA0071.jpg" alt="Garden Pathways">
+                    <div class="overlay">
+                        <h3>Garden Pathway Design</h3>
+                        <p>Beautiful walkways connecting different areas of your garden</p>
+                    </div>
+                </div>
+
+                <!-- New Paving Projects -->
+                <div class="gallery-item" data-category="driveways-paving">
+                    <img src="IMG-20250818-WA0047.jpg" alt="Concrete Pathway with Brick Edging">
+                    <div class="overlay">
+                        <h3>Concrete Pathway & Fencing</h3>
+                        <p>Quality concrete pathway with decorative brick edging alongside professional fencing installation</p>
+                    </div>
+                </div>
+
+                <div class="gallery-item" data-category="driveways-paving">
+                    <img src="IMG-20250818-WA0048.jpg" alt="Natural Stone Garden Patio">
+                    <div class="overlay">
+                        <h3>Natural Stone Garden Patio</h3>
+                        <p>Beautiful natural stone paving creating an elegant outdoor entertaining space</p>
+                    </div>
+                </div>
+
+                <div class="gallery-item" data-category="driveways-paving">
+                    <img src="IMG-20250818-WA0049.jpg" alt="Mixed Natural Stone Patio">
+                    <div class="overlay">
+                        <h3>Premium Mixed Stone Patio</h3>
+                        <p>Stunning patio featuring mixed natural stones in various colors and sizes for a unique finish</p>
+                    </div>
+                </div>
+
+                <div class="gallery-item" data-category="driveways-paving">
+                    <img src="IMG-20250818-WA0050.jpg" alt="Curved Patio with Brick Edging">
+                    <div class="overlay">
+                        <h3>Curved Golden Stone Patio</h3>
+                        <p>Custom curved patio design with golden natural stone and decorative brick border edging</p>
+                    </div>
+                </div>
+
+                <div class="gallery-item" data-category="driveways-paving">
+                    <img src="IMG-20250818-WA0051.jpg" alt="Natural Stone with Decorative Edge">
+                    <div class="overlay">
+                        <h3>Natural Stone with Brick Detail</h3>
+                        <p>Professional natural stone installation with precision brick edging work</p>
+                    </div>
+                </div>
+            </div>
+            </div>
+
+
+            <!-- Load More Button -->
+            <div class="load-more">
+                <button class="btn" id="loadMoreBtn">Load More Projects</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Image Modal -->
+    <div id="imageModal" class="modal">
+        <span class="close">&times;</span>
+        <button class="modal-nav prev">&#10094;</button>
+        <button class="modal-nav next">&#10095;</button>
+        <img class="modal-content" id="modalImage">
+        <div class="modal-caption" id="modalCaption"></div>
+    </div>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials">
+        <div class="container">
+            <div class="testimonials-title">
+                <h2>What Our Clients Say</h2>
+                <p>Don't just take our word for it - hear what our satisfied customers have to say about our professional landscaping services</p>
+            </div>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div class="testimonial-quote">&ldquo;</div>
+                    <div class="testimonial-rating">
+                        <span class="star">&#9733;</span>
+                        <span class="star">&#9733;</span>
+                        <span class="star">&#9733;</span>
+                        <span class="star">&#9733;</span>
+                        <span class="star">&#9733;</span>
+                    </div>
+                    <p class="testimonial-text">Excellent service from start to finish, taking away and replacing over 40m of wind damaged fencing. Friendly, knowledgeable, prompt and good communication throughout the process and the finished fence is great. Definitely recommend 💯</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">AR</div>
+                        <div class="author-info">
+                            <h4>Andrea Roose</h4>
+                            <p>Downham Market</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial-card">
+                    <div class="testimonial-quote">&ldquo;</div>
+                    <div class="testimonial-rating">
+                        <span class="star">&#9733;</span>
+                        <span class="star">&#9733;</span>
+                        <span class="star">&#9733;</span>
+                        <span class="star">&#9733;</span>
+                        <span class="star">&#9733;</span>
+                    </div>
+                    <p class="testimonial-text">Very professional and all work to a high standard would highly recommend 😊😊</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">KA</div>
+                        <div class="author-info">
+                            <h4>Kimberly Anne</h4>
+                            <p>King's Lynn</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card">
+                    <div class="testimonial-quote">&ldquo;</div>
+                    <div class="testimonial-rating">
+                        <span class="star">&#9733;</span>
+                        <span class="star">&#9733;</span>
+                        <span class="star">&#9733;</span>
+                        <span class="star">&#9733;</span>
+                        <span class="star">&#9733;</span>
+                    </div>
+                    <p class="testimonial-text">Transformed our back garden completely with artificial grass and beautiful patio area. The attention to detail was fantastic and the team was professional throughout. Couldn't be happier with the results!</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">MJ</div>
+                        <div class="author-info">
+                            <h4>Mark Johnson</h4>
+                            <p>Swaffham</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-container">
+                <div class="footer-item">
+                    <h3>L.A Landscapes and Designs</h3>
+                    <p>Professional landscaping services including driveways, paving, groundworks, fencing, and garden design.</p>
+                </div>
+                <div class="footer-item">
+                    <h3>Our Services</h3>
+                    <p>Garden Design & Landscaping</p>
+                    <p>Driveways & Paving</p>
+                    <p>Groundworks & Drainage</p>
+                    <p>Fencing & Gates</p>
+                    <p>Artificial Grass & Turfing</p>
+                </div>
+                <div class="footer-item">
+                    <h3>Service Areas</h3>
+                    <p>Downham Market</p>
+                    <p>Kings Lynn</p>
+                    <p>Swaffham</p>
+                    <p>Thetford</p>
+                    <p>Bury St Edmunds</p>
+                    <p>& Surrounding Areas</p>
+                </div>
+                <div class="footer-item">
+                    <h3>Contact Info</h3>
+                    <p><i class="fas fa-phone"></i> 07720 744817</p>
+                    <p><i class="fas fa-envelope"></i> info@lalandscapes.co.uk</p>
+                    <p><i class="fas fa-map-marker-alt"></i> Covering Norfolk & Suffolk</p>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2025 L.A Landscapes and Designs. All rights reserved. | Professional Landscaping, Driveways, Paving & Groundworks</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Gallery functionality
+        let currentImages = [];
+        let currentImageIndex = 0;
+        let itemsToShow = 12;
+        let allItems = [];
+
+        // Initialize gallery
+        document.addEventListener('DOMContentLoaded', function() {
+            allItems = Array.from(document.querySelectorAll('.gallery-item'));
+            currentImages = allItems.slice();
+            showItems();
+            setupModal();
+            setupFiltering();
+            setupLoadMore();
+        });
+
+        // Show/hide items based on current filter and load more
+        function showItems() {
+            allItems.forEach(item => item.style.display = 'none');
+            currentImages.slice(0, itemsToShow).forEach(item => {
+                item.style.display = 'block';
+                item.style.opacity = '1';
+                item.style.transform = 'scale(1)';
+            });
+            
+            // Update load more button visibility
+            const loadMoreBtn = document.getElementById('loadMoreBtn');
+            if (currentImages.length <= itemsToShow) {
+                loadMoreBtn.style.display = 'none';
+            } else {
+                loadMoreBtn.style.display = 'inline-block';
+            }
+            
+            // Update stats
+            updateStats();
+        }
+
+        // Update statistics
+        function updateStats() {
+            // Stats are now static, no need to update project count
+        }
+
+        // Setup filtering
+        function setupFiltering() {
+            const categoryButtons = document.querySelectorAll('.category-btn');
+            
+            categoryButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    // Remove active class from all buttons
+                    categoryButtons.forEach(btn => btn.classList.remove('active'));
+                    // Add active class to clicked button
+                    this.classList.add('active');
+                    
+                    const category = this.getAttribute('data-category');
+                    filterItems(category);
+                });
+            });
+        }
+
+        // Filter items by category
+        function filterItems(category) {
+            itemsToShow = 12; // Reset items to show
+            
+            if (category === 'all') {
+                currentImages = allItems.slice();
+            } else {
+                currentImages = allItems.filter(item => 
+                    item.getAttribute('data-category') === category
+                );
+            }
+            
+            // Add fade effect
+            allItems.forEach(item => {
+                item.style.opacity = '0';
+                item.style.transform = 'scale(0.8)';
+            });
+            
+            setTimeout(() => {
+                showItems();
+            }, 300);
+        }
+
+        // Setup load more functionality
+        function setupLoadMore() {
+            const loadMoreBtn = document.getElementById('loadMoreBtn');
+            loadMoreBtn.addEventListener('click', function() {
+                itemsToShow += 6;
+                showItems();
+            });
+        }
+
+        // Setup modal functionality
+        function setupModal() {
+            const modal = document.getElementById('imageModal');
+            const modalImg = document.getElementById('modalImage');
+            const modalCaption = document.getElementById('modalCaption');
+            const closeBtn = document.querySelector('.close');
+            const prevBtn = document.querySelector('.prev');
+            const nextBtn = document.querySelector('.next');
+            
+            // Open modal when clicking on gallery item
+            document.addEventListener('click', function(e) {
+                const galleryItem = e.target.closest('.gallery-item');
+                if (galleryItem && galleryItem.style.display !== 'none') {
+                    const visibleItems = Array.from(document.querySelectorAll('.gallery-item')).filter(item => 
+                        item.style.display !== 'none'
+                    );
+                    currentImageIndex = visibleItems.indexOf(galleryItem);
+                    showModalImage(visibleItems);
+                    modal.style.display = 'block';
+                    document.body.style.overflow = 'hidden';
+                }
+            });
+            
+            // Close modal
+            closeBtn.addEventListener('click', closeModal);
+            modal.addEventListener('click', function(e) {
+                if (e.target === modal) {
+                    closeModal();
+                }
+            });
+            
+            // Navigation
+            prevBtn.addEventListener('click', () => navigateModal(-1));
+            nextBtn.addEventListener('click', () => navigateModal(1));
+            
+            // Keyboard navigation
+            document.addEventListener('keydown', function(e) {
+                if (modal.style.display === 'block') {
+                    if (e.key === 'Escape') closeModal();
+                    if (e.key === 'ArrowLeft') navigateModal(-1);
+                    if (e.key === 'ArrowRight') navigateModal(1);
+                }
+            });
+            
+            function showModalImage(visibleItems) {
+                const item = visibleItems[currentImageIndex];
+                const img = item.querySelector('img');
+                const overlay = item.querySelector('.overlay');
+                
+                modalImg.src = img.src;
+                modalImg.alt = img.alt;
+                modalCaption.innerHTML = overlay.innerHTML;
+            }
+            
+            function navigateModal(direction) {
+                const visibleItems = Array.from(document.querySelectorAll('.gallery-item')).filter(item => 
+                    item.style.display !== 'none'
+                );
+                currentImageIndex += direction;
+                
+                if (currentImageIndex >= visibleItems.length) {
+                    currentImageIndex = 0;
+                } else if (currentImageIndex < 0) {
+                    currentImageIndex = visibleItems.length - 1;
+                }
+                
+                showModalImage(visibleItems);
+            }
+            
+            function closeModal() {
+                modal.style.display = 'none';
+                document.body.style.overflow = 'auto';
+            }
+        }
+
+        // Mobile Navigation
+        const hamburger = document.querySelector('.hamburger');
+        const navLinks = document.querySelector('.nav-links');
+        
+        hamburger.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+        
+        // Dropdown functionality
+        document.addEventListener("DOMContentLoaded", function() {
+            const dropdownToggle = document.querySelector(".dropdown-toggle");
+            const dropdownContent = document.querySelector(".dropdown-content");
+
+            // Mobile dropdown toggle
+            if (window.matchMedia("(hover: none) and (pointer: coarse)").matches) {
+                dropdownToggle.addEventListener("click", function(e) {
+                    e.preventDefault();
+                    dropdownContent.classList.toggle("show");
+                });
+
+                // Close dropdown when clicking outside
+                window.addEventListener("click", function(e) {
+                    if (!dropdownToggle.parentElement.contains(e.target)) {
+                        dropdownContent.classList.remove("show");
+                    }
+                });
+            }
+
+            // Close mobile menu when dropdown item is clicked
+            const dropdownLinks = document.querySelectorAll('.dropdown-content a');
+            dropdownLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    navLinks.classList.remove('active');
+                    dropdownContent.classList.remove('show');
+                });
+            });
+        });
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                navLinks.classList.remove('active');
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    targetElement.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
